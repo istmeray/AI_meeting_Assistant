@@ -1,0 +1,20 @@
+fastapi>=0.100.0
+sse-starlette>=1.6.5 # Server-Sent Events 스트리밍을 위한 패키지
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+google-generativeai>=0.8.5 # 최신 API 지원을 위해 버전 지정
+httpx # Mattermost API 호출 및 외부 API 연동용
+mattermostdriver # Mattermost API 연동용
+# SQLAlchemy # SQL DB 연동 시 (예시)
+# psycopg2-binary # PostgreSQL 사용 시 (예시)
+# boto3 # AWS S3 연동 시 (예시)
+# opensearch-py # OpenSearch 연동 시 (예시)
+aiomysql # 비동기 MySQL 드라이버
+pytest
+pytest-asyncio
+plotly>=5.18.0 # 인터랙티브 시각화를 위한 라이브러리
+matplotlib>=3.7.2 # 그래프 생성 라이브러리
+kaleido>=0.2.1 # Plotly 차트를 정적 이미지로 내보내기 위한 패키지
+seaborn>=0.12.2 # 통계 데이터 시각화 및 세련된 그래프 디자인 라이브러리

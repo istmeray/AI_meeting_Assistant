@@ -1,0 +1,26 @@
+version: "3.7"
+
+services:
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:9.0.1
+    container_name: filebeat
+    user: root
+    # ELK 스택과 같은 네트워크에 조인
+    networks:
+      - elk
+    restart: always
+
+    volumes:
+      # Filebeat 설정
+      - /home/ubuntu/filebeat-config/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+
+      # 각 서버 로그 디렉터리(WSL2 경로) 마운트
+      - /var/logs/whisper:/var/logs/whisper:ro
+      - /var/logs/server2_rag:/var/logs/server2_rag:ro
+      - /var/logs/llm_insight:/var/logs/llm_insight:ro
+      - /var/logs/vector_search:/var/logs/vector_search:ro
+      - /var/logs/report_generator:/var/logs/report_generator:ro
+
+networks:
+  elk:
+    external: true

@@ -1,0 +1,18 @@
+fastapi
+uvicorn
+aiohttp
+jinja2
+boto3
+pdfkit
+python-dotenv
+langchain
+pydantic
+markdown2
+weasyprint
+
+# Prometheus 메트릭 추가
+prometheus_client
+prometheus-fastapi-instrumentator
+
+# 로그
+python-json-logger

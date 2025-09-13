@@ -1,0 +1,64 @@
+# .dockerignore
+# Docker 이미지 빌드 시 Docker 데몬에 전송되는 빌드 컨텍스트에서 제외할 파일 및 디렉터리 목록입니다.
+# 이미지 크기를 줄이고 빌드 속도를 높이는 데 도움이 됩니다.
+
+# Git 관련 파일
+.git/
+.gitignore
+.gitattributes
+
+# Docker 관련 파일 (이미지 내부에 불필요)
+Dockerfile
+docker-compose.yml
+docker-compose.mattermost.yml # 만약 있다면
+.dockerignore
+
+# Python 가상 환경
+.venv/
+env/
+venv/
+ENV/
+
+# Python 컴파일된 파일 및 캐시
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# 환경 변수 파일 (런타임에 주입되어야 함)
+.env
+.env.*
+mattermost-server/.env # mattermost-server 폴더가 빌드 컨텍스트에 포함된다면
+
+# IDE/에디터 설정 파일
+.vscode/
+.idea/
+
+# 운영체제 특정 파일
+.DS_Store
+Thumbs.db
+
+# 로그 파일 (런타임에 생성됨)
+logs/
+*.log
+
+# 테스트 코드 (프로덕션 이미지에는 불필요할 수 있음)
+tests/
+
+# 로컬 데이터 및 임시 파일
+data/
+# 단, 이미지 빌드 시점에 필요한 정적 데이터가 data/ 폴더에 있다면 제외하지 않아야 함
+
+# README 및 기타 문서
+README.md
+# docs/ # 문서 폴더가 있다면
+
+# mattermost-server 디렉터리 전체 (챗봇 앱 이미지에는 불필요)
+mattermost-server/
+
+# 기타 불필요한 파일
+*.swp
+*.bak
+*.tmp

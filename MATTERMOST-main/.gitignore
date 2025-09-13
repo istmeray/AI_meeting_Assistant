@@ -1,0 +1,188 @@
+# /.gitignore
+# Git 버전 관리에서 제외할 파일 및 디렉터리 목록입니다.
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+# Usually these files are written by a python script from a template
+# before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log # Django 기본 로그 파일 (일반적인 로그 파일도 포함)
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# PEP 582; __pypackages__
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath files
+*.sage.py
+
+# Environments
+.env
+.env.dev
+.env.test
+.env.prod
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# VSCode
+.vscode/*
+!.vscode/settings.json # 팀 설정을 공유할 경우 예외 처리 가능
+!.vscode/extensions.json
+!.vscode/launch.json # 디버깅 설정을 공유할 경우 예외 처리 가능
+!.vscode/tasks.json
+
+# JetBrains (PyCharm, IntelliJ IDEA, etc.)
+.idea/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+
+# Windows
+# ._*
+# Desktop.ini
+
+# Log files (구체적인 경로 지정 가능)
+logs/*.log
+logs/**/*.log # 하위 디렉터리 로그 파일 포함
+!logs/.gitkeep # logs 디렉터리 자체는 유지하고 싶을 경우
+
+# Local data files (data/ 디렉터리 내의 특정 파일들)
+data/*.db # 예시: 로컬 SQLite DB 파일
+data/temp_files/
+
+# Docker
+docker-compose.override.yml # 로컬 Docker Compose 오버라이드 파일
+
+# Mattermost 서버 설정 (만약 chatbot 프로젝트 내에 mattermost-server 폴더를 둔다면)
+mattermost-server/.env
+mattermost-server/mattermost_db_data_standalone/
+mattermost-server/mattermost_app_config_standalone/
+mattermost-server/mattermost_app_data_standalone/
+mattermost-server/mattermost_app_logs_standalone/
+mattermost-server/mattermost_app_plugins_standalone/
+mattermost-server/mattermost_app_client_plugins_standalone/
+
+# 기타 프로젝트별 임시 파일이나 빌드 산출물
+output/
+temp/
+*.tmp
+*.bak
+*.swp

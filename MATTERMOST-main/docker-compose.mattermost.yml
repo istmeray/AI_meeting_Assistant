@@ -1,0 +1,77 @@
+# mattermost-server/docker-compose.mattermost.yml
+# Mattermost 애플리케이션과 PostgreSQL 데이터베이스를 독립적으로 실행하기 위한 Docker Compose 설정 파일입니다.
+
+version: '3.8' # Docker Compose 파일 형식 버전
+
+services:
+  # PostgreSQL 데이터베이스 서비스 (Mattermost 용)
+  mattermost-db:
+    image: postgres:13-alpine # Mattermost와 호환되는 PostgreSQL 버전 선택 (공식 문서 확인 권장)
+    container_name: mattermost_db_standalone # 컨테이너 이름 (다른 DB 서비스와 구분)
+    restart: unless-stopped # 컨테이너 비정상 종료 시 자동 재시작 (정지 명령 제외)
+    volumes:
+      - mattermost_db_data_standalone:/var/lib/postgresql/data # 데이터 영속성을 위한 볼륨 마운트
+    environment:
+      # .env 파일에서 PostgreSQL 접속 정보 로드
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    healthcheck: # 서비스 상태 확인 설정
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"] # .env 변수 사용 시 $$
+      interval: 10s # 10초 간격
+      timeout: 5s # 5초 타임아웃
+      retries: 5 # 5회 재시도
+    networks: # 내부 네트워크 연결
+      - mattermost_internal_network
+
+  # Mattermost 애플리케이션 서비스
+  mattermost-app:
+    # Mattermost Team Edition 이미지 사용 (Enterprise Edition 사용 시 라이선스 필요)
+    # 특정 버전을 사용하려면 "mattermost/mattermost-team-edition:9.7" 와 같이 태그 명시
+    image: mattermost/mattermost-team-edition:${MATTERMOST_IMAGE_TAG:-latest}
+    container_name: mattermost_app_standalone
+    restart: unless-stopped
+    ports: # 호스트와 컨테이너 간 포트 매핑
+      - "8065:8065" # Mattermost 기본 HTTP 포트
+      # HTTPS 사용 시 추가 포트 매핑 및 설정 필요 (예: 443:443)
+    environment:
+      # Mattermost 데이터베이스 연결 설정
+      MM_SQLSETTINGS_DRIVERNAME: postgres
+      # mattermost-db 서비스의 환경 변수를 참조하여 데이터 소스 URL 구성
+      MM_SQLSETTINGS_DATASOURCE: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@mattermost-db:5432/${POSTGRES_DB}?sslmode=disable&connect_timeout=10"
+      
+      # Mattermost 사이트 URL (매우 중요!) - .env 파일에서 로드
+      MM_SERVICESETTINGS_SITEURL: ${MM_SERVICESETTINGS_SITEURL}
+
+      # 파일 저장소, SMTP, 로깅 등 기타 Mattermost 설정 (필요시 .env 또는 여기에 직접 추가)
+      # 예시: MM_FILESETTINGS_DIRECTORY: "/mattermost/data/" (아래 volumes와 일치)
+      # 예시: MM_TEAMSETTINGS_SITENAME: "우리 회사 Mattermost"
+      
+      # Timezone 설정 (예: Asia/Seoul) - 컨테이너 내부 시간대 설정
+      TZ: Asia/Seoul
+
+    volumes: # 데이터 및 설정 영속성을 위한 볼륨 마운트
+      - mattermost_app_config_standalone:/mattermost/config # 설정 파일
+      - mattermost_app_data_standalone:/mattermost/data     # 파일 첨부 등 데이터
+      - mattermost_app_logs_standalone:/mattermost/logs     # 로그 파일
+      - mattermost_app_plugins_standalone:/mattermost/plugins # 플러그인 (설치 시)
+      - mattermost_app_client_plugins_standalone:/mattermost/client/plugins # 클라이언트 플러그인
+    depends_on: # 의존성 설정
+      mattermost-db: # mattermost-db 서비스가 healthy 상태가 된 후 시작
+        condition: service_healthy
+    networks:
+      - mattermost_internal_network
+
+# 데이터 영속성을 위한 명명된 볼륨 정의
+volumes:
+  mattermost_db_data_standalone: # PostgreSQL 데이터 볼륨
+  mattermost_app_config_standalone: # Mattermost 설정 볼륨
+  mattermost_app_data_standalone: # Mattermost 데이터 볼륨
+  mattermost_app_logs_standalone: # Mattermost 로그 볼륨
+  mattermost_app_plugins_standalone: # Mattermost 플러그인 볼륨
+  mattermost_app_client_plugins_standalone: # Mattermost 클라이언트 플러그인 볼륨
+
+# 서비스 간 통신을 위한 Docker 네트워크 정의
+networks:
+  mattermost_internal_network: # Mattermost 앱과 DB 간의 통신을 위한 내부 네트워크
+    driver: bridge # 기본 브릿지 드라이버 사용
